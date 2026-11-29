@@ -149,6 +149,19 @@ dialog.lb .x{position:absolute;top:-52px;right:0;min-width:44px;min-height:44px;
 @media(prefers-reduced-motion:reduce){.zoom img{transition:none}}
 .repo{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--ink);font-weight:500;text-decoration-color:var(--acc);text-underline-offset:4px}
 .repo:hover{color:var(--acc-ink)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(20px,4vw,48px);margin-top:20px}
+.svc article{border-top:1px solid var(--rule);padding:18px 0 6px}
+.svc h3{font-size:19px;margin-bottom:6px}
+.svc p{color:var(--mute)}
+.steps{list-style:none;counter-reset:st;padding:0;margin:28px 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps li{counter-increment:st;border-top:2px solid var(--ink);padding-top:12px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;font-size:14px;margin-bottom:8px}
+.steps strong,.steps span{display:block}
+.steps span{color:var(--mute)}
+.note{font-size:15px;color:var(--mute);border-left:2px solid var(--rule);padding-left:12px}
+.small{font-size:14px;margin-top:8px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.two.one{grid-template-columns:minmax(0,1fr);max-width:760px}
 footer{font-size:14px;padding:20px max(5vw,16px);color:var(--mute)}
 </style>
 </head>
@@ -162,6 +175,7 @@ footer{font-size:14px;padding:20px max(5vw,16px);color:var(--mute)}
       <a href="#competences">Compétences</a>
       <a href="#alternance">Alternance</a>
       <a href="#engagement">Engagement</a>
+      <a href="#services">Dépannage</a>
       <a href="#parcours">Parcours</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -376,17 +390,36 @@ footer{font-size:14px;padding:20px max(5vw,16px);color:var(--mute)}
 <section class="band alt" id="engagement">
   <div class="wrap">
     <h2>Engagement</h2>
-    <div class="two">
+    <div class="two one">
       <article>
         <h3>Union du cœur, association de maraudes</h3>
         <p>Je suis membre fondateur de cette association loi 1901, à direction collégiale, qui distribue de la nourriture aux sans-abri à Massy.</p>
         <p>Je suis le seul informaticien du groupe : j'ai créé et je gère seul le site web, hébergé gratuitement sur GitHub Pages, avec un module de dons via PayPal.</p>
       </article>
-      <article>
-        <h3>Réparation d'ordinateurs</h3>
-        <p>Mon entourage m'envoie des PC en panne. Je fais le diagnostic à partir de photos, puis je les répare.</p>
-      </article>
     </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Dépannage informatique</h2>
+    <p class="mute">Je propose mes services de réparation et de remise en état d'ordinateurs, pour les particuliers comme pour les petites structures. PC fixes et portables, sous Windows ou Linux.</p>
+    <div class="svc">
+      <article><h3>Diagnostic de panne</h3><p>PC qui ne démarre plus, écran noir, lenteurs, plantages : j'identifie l'origine, matérielle ou logicielle. Un premier avis est possible à partir de photos ou d'une description.</p></article>
+      <article><h3>Réparation et remplacement de pièces</h3><p>Disque dur, SSD, mémoire, alimentation, ventilation : je remplace le composant défaillant et je peux améliorer une machine vieillissante, par exemple en passant au SSD.</p></article>
+      <article><h3>Mot de passe de session oublié</h3><p>Vous ne pouvez plus ouvrir votre session Windows ou Linux ? Je réinitialise l'accès à votre propre ordinateur, sans perdre vos fichiers.</p></article>
+      <article><h3>Formatage et préparation de disque</h3><p>Effacement complet avant une revente ou un don, partitionnement, préparation d'un nouveau disque.</p></article>
+      <article><h3>Réinstallation du système</h3><p>Installation propre de Windows ou de Linux, des pilotes et des mises à jour, puis des logiciels dont vous avez besoin.</p></article>
+      <article><h3>Nettoyage et sécurisation</h3><p>Suppression des virus et des logiciels indésirables, mises à jour de sécurité, antivirus, sauvegardes : vous repartez avec une machine saine et protégée.</p></article>
+    </div>
+    <ol class="steps">
+      <li><strong>Vous m'expliquez le problème</strong><span>par e-mail, avec des photos si possible.</span></li>
+      <li><strong>Je fais un diagnostic</strong><span>et je vous dis ce que je propose avant toute intervention.</span></li>
+      <li><strong>Je répare</strong><span>en sauvegardant vos données d'abord quand c'est possible.</span></li>
+    </ol>
+    <p class="note">Par principe, je n'interviens que sur un ordinateur dont vous êtes le propriétaire ou que vous êtes autorisé à faire réparer.</p>
+    <a class="btn main" href="mailto:mousko755@protonmail.com?subject=Demande%20de%20d%C3%A9pannage">Demander un dépannage</a>
+    <p class="mute small">mousko755@protonmail.com</p>
   </div>
 </section>
 
