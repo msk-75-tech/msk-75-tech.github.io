@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moussa Sakho · Cybersécurité</title>
+<meta name="description" content="Portfolio de Moussa Sakho — administration d'infrastructures sécurisées, supervision SOC, cryptographie, automatisation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: sobre, précis, professionnel — un dossier technique propre, pas une vitrine tape-à-l'œil.
+IDEA: le portfolio se lit comme le schéma de supervision d'un SOC, puis comme un rapport d'audit.
+PICTURE: la carte du labo Wazuh (attaquant → agents → manager → analyste) avec des journaux qui circulent.
+COLOUR and TYPE: aluminium #e9eaec, encre noire, pointeur orange #ff4f00 ; nuit #141517. Geist + Geist Mono pour les commandes.
+LAYOUT: identité pleine largeur, schéma en bande, puis projets en lignes séparées par des filets, matrice de compétences, contact.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#111214,#ececee);
+--mute:light-dark(#55585e,#a3a6ad);--rule:light-dark(#c9cbcf,#2c2e33);--acc:#ff4f00;--acc-ink:light-dark(#c73d00,#ff7a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,38px);letter-spacing:-.015em;margin-bottom:8px}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:.92em}
+code{overflow-wrap:anywhere}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-weight:600;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav.scroll a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--ink);background:var(--panel)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){nav.scroll{margin-left:0;width:100%}}
+
+/* hero */
+.hero{padding-bottom:12px}
+.role{font-size:clamp(18px,2.2vw,22px);color:var(--mute);margin:14px 0 18px;max-width:46ch}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;border:1px solid var(--rule);border-radius:999px;padding:6px 14px;margin-bottom:20px;background:var(--panel)}
+.status b{width:8px;height:8px;border-radius:50%;background:#1f9d55}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:500;border:1px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid var(--rule)}
+.facts div{padding:14px 16px 4px 0}
+.facts strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* lab map */
+.map{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.map figure{margin:0}
+.map svg{width:100%;height:auto;display:block}
+.map figcaption{font-size:14px;color:var(--mute);margin-top:12px;max-width:none}
+svg .node{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+svg .node.atk{stroke:var(--acc)}
+svg .node.core{fill:var(--ink)}
+svg .t{fill:var(--ink);font:600 15px Geist,sans-serif}
+svg .s{fill:var(--mute);font:400 12.5px Geist,sans-serif}
+svg .core-t{fill:var(--bg);font:600 15px Geist,sans-serif}
+svg .core-s{fill:var(--bg);opacity:.75;font:400 12.5px Geist,sans-serif}
+svg .lbl{fill:var(--mute);font:500 12px "Geist Mono",monospace}
+svg .lbl.a{fill:var(--acc-ink)}
+svg .wire{stroke:var(--ink);stroke-width:1.4;fill:none}
+svg .attack{stroke:var(--acc);stroke-width:1.6;fill:none;stroke-dasharray:6 6}
+svg .flow{stroke:var(--acc);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:2 22;animation:run 1.6s linear infinite}
+@keyframes run{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){svg .flow{animation:none}html{scroll-behavior:auto}}
+.tall{display:none}
+@media(max-width:640px){.wide{display:none}.tall{display:block;max-width:420px;margin:0 auto}}
+
+/* projets */
+.proj{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:32px 0;border-top:1px solid var(--rule)}
+.proj:first-of-type{border-top:2px solid var(--ink)}
+.meta{font-size:14px;color:var(--mute)}
+.meta .ok{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500;margin-bottom:6px}
+.meta .ok::before{content:"";width:8px;height:8px;border-radius:50%;background:#1f9d55}
+.meta ul{list-style:none;padding:0;margin:12px 0 0}
+.meta li{padding:3px 0}
+.proj h3{margin-bottom:10px}
+.proj .lead{color:var(--mute)}
+.did{margin:4px 0 14px;padding-left:20px}
+.did li{margin:4px 0;max-width:68ch}
+.did li::marker{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chips li{font:500 13px "Geist Mono",monospace;border:1px solid var(--rule);background:var(--panel);border-radius:6px;padding:4px 9px}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+
+/* compétences */
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;font-weight:500;color:var(--mute)}
+td.c{font-family:"Geist Mono",monospace;font-weight:500;white-space:nowrap}
+.lvl{display:inline-flex;gap:4px;vertical-align:middle;margin-right:8px}
+.lvl i{width:22px;height:8px;border-radius:2px;background:var(--rule)}
+.lvl i.on{background:var(--acc)}
+.lvln{font-size:14px;white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:36px}
+.tools h3{font-size:17px;margin-bottom:10px}
+
+/* deux colonnes */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:20px}
+.two article{border-top:2px solid var(--ink);padding-top:16px}
+.two h3{margin-bottom:8px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+
+/* parcours */
+.tl{list-style:none;padding:0;margin:20px 0 0}
+.tl li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.tl .when{font-family:"Geist Mono",monospace;font-size:14px;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .mute{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink))}
+.links a{display:block;text-decoration:none;padding:18px 16px 18px 0;min-height:44px}
+.links a span{display:block;font-size:14px;opacity:.7}
+.links a strong{font-weight:500;font-size:17px;overflow-wrap:anywhere}
+.links a:hover strong{color:var(--acc)}
+.copy{margin-top:8px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;min-height:44px;padding:0 14px;font:500 15px Geist,sans-serif;cursor:pointer}
+@media(max-width:700px){.links{grid-template-columns:minmax(0,1fr)}}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:20px}
+.shots figure{margin:0}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#0d0e10;cursor:zoom-in;aspect-ratio:16/9}
+.zoom img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .3s}
+.zoom:hover img{transform:scale(1.03)}
+.shots figcaption{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.4}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);width:100%}
+dialog.lb::backdrop{background:rgba(10,11,13,.86)}
+dialog.lb img{width:100%;height:auto;max-height:82vh;object-fit:contain;border-radius:8px;background:#0d0e10;display:block}
+dialog.lb p{color:#ececee;margin:10px 0 0;max-width:none}
+dialog.lb .x{position:absolute;top:-52px;right:0;min-width:44px;min-height:44px;border-radius:8px;border:1px solid #ececee;background:transparent;color:#ececee;font:500 15px Geist,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.zoom img{transition:none}}
+.repo{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--ink);font-weight:500;text-decoration-color:var(--acc);text-underline-offset:4px}
+.repo:hover{color:var(--acc-ink)}
+footer{font-size:14px;padding:20px max(5vw,16px);color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Moussa Sakho</a>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#alternance">Alternance</a>
+      <a href="#engagement">Engagement</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="status"><b></b>Alternant en cybersécurité · Paris</div>
+    <h1>Moussa Sakho</h1>
+    <p class="role">Administrateur d'infrastructures sécurisées. Je déploie, je supervise et je durcis des systèmes, et je documente chaque étape pour qu'une équipe puisse les exploiter.</p>
+    <div class="cta">
+      <a class="btn main" href="#projets">Voir les projets</a>
+      <a class="btn" href="#contact">Me contacter</a>
+    </div>
+    <div class="facts">
+      <div><strong>4</strong><span>projets techniques validés</span></div>
+      <div><strong>7</strong><span>compétences du référentiel validées</span></div>
+      <div><strong>Niv. 3</strong><span>sur la détection d'incidents</span></div>
+      <div><strong>6</strong><span>scénarios d'attaque détectés sous Wazuh</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band map" aria-label="Schéma du labo de supervision">
+  <div class="wrap">
+    <figure>
+      <svg class="wide" viewBox="0 0 1000 330" role="img" aria-label="Kali attaque le poste Windows et le serveur web ; leurs agents envoient les journaux au manager Wazuh, qui interroge VirusTotal et alimente le tableau de bord de l'analyste.">
+        <path class="attack" d="M205 165 C260 165 270 95 330 95"/>
+        <path class="attack" d="M205 165 C260 165 270 245 330 245"/>
+        <text class="lbl a" x="212" y="122">brute force · SQLi</text>
+        <text class="lbl a" x="212" y="222">Hydra</text>
+        <path class="wire" id="w1" d="M520 95 C570 95 580 165 640 165"/>
+        <path class="wire" id="w2" d="M520 245 C570 245 580 165 640 165"/>
+        <path class="flow" d="M520 95 C570 95 580 165 640 165"/>
+        <path class="flow" d="M520 245 C570 245 580 165 640 165" style="animation-delay:-.8s"/>
+        <text class="lbl" x="532" y="84">journaux agent</text>
+        <text class="lbl" x="532" y="272">alertes Suricata</text>
+        <path class="wire" d="M735 130 V72"/>
+        <path class="wire" d="M830 165 H850"/>
+        <path class="flow" d="M830 165 H850"/>
+        <rect class="node atk" x="25" y="130" width="180" height="70" rx="10"/>
+        <text class="t" x="43" y="160">Kali Linux</text><text class="s" x="43" y="182">poste attaquant</text>
+        <rect class="node" x="330" y="60" width="190" height="70" rx="10"/>
+        <text class="t" x="348" y="90">Windows 10 Pro</text><text class="s" x="348" y="112">agent Wazuh · Sysmon</text>
+        <rect class="node" x="330" y="210" width="190" height="70" rx="10"/>
+        <text class="t" x="348" y="240">Serveur web</text><text class="s" x="348" y="262">agent Wazuh · Suricata</text>
+        <rect class="node core" x="640" y="130" width="190" height="70" rx="10"/>
+        <text class="core-t" x="658" y="160">Wazuh Manager</text><text class="core-s" x="658" y="182">SIEM · corrélation</text>
+        <rect class="node" x="655" y="12" width="160" height="60" rx="10"/>
+        <text class="t" x="673" y="38">VirusTotal</text><text class="s" x="673" y="58">analyse par API</text>
+        <rect class="node" x="850" y="130" width="130" height="70" rx="10"/>
+        <text class="t" x="866" y="160">Analyste</text><text class="s" x="866" y="182">tableau de bord</text>
+      </svg>
+      <svg class="tall" viewBox="0 0 360 560" role="img" aria-label="Kali attaque le poste Windows et le serveur web ; leurs agents envoient les journaux au manager Wazuh, qui interroge VirusTotal et alimente le tableau de bord de l'analyste.">
+        <path class="attack" d="M180 80 C180 110 90 110 90 140"/>
+        <path class="attack" d="M180 80 C180 110 270 110 270 140"/>
+        <text class="lbl a" x="196" y="104">brute force · SQLi</text>
+        <path class="wire" d="M90 210 C90 250 180 250 180 290"/>
+        <path class="wire" d="M270 210 C270 250 180 250 180 290"/>
+        <path class="flow" d="M90 210 C90 250 180 250 180 290"/>
+        <path class="flow" d="M270 210 C270 250 180 250 180 290" style="animation-delay:-.8s"/>
+        <text class="lbl" x="196" y="268">journaux</text>
+        <path class="wire" d="M180 360 V400"/><path class="flow" d="M180 360 V400"/>
+        <path class="wire" d="M180 470 V490"/>
+        <rect class="node atk" x="95" y="10" width="170" height="70" rx="10"/>
+        <text class="t" x="113" y="40">Kali Linux</text><text class="s" x="113" y="62">poste attaquant</text>
+        <rect class="node" x="10" y="140" width="160" height="70" rx="10"/>
+        <text class="t" x="24" y="170">Windows 10</text><text class="s" x="24" y="192">agent · Sysmon</text>
+        <rect class="node" x="190" y="140" width="160" height="70" rx="10"/>
+        <text class="t" x="204" y="170">Serveur web</text><text class="s" x="204" y="192">agent · Suricata</text>
+        <rect class="node core" x="85" y="290" width="190" height="70" rx="10"/>
+        <text class="core-t" x="103" y="320">Wazuh Manager</text><text class="core-s" x="103" y="342">SIEM · corrélation</text>
+        <rect class="node" x="85" y="400" width="190" height="70" rx="10"/>
+        <text class="t" x="103" y="430">Analyste</text><text class="s" x="103" y="452">tableau de bord</text>
+        <rect class="node" x="100" y="490" width="160" height="60" rx="10"/>
+        <text class="t" x="118" y="516">VirusTotal</text><text class="s" x="118" y="536">analyse par API</text>
+      </svg>
+      <figcaption>Le labo de supervision que j'ai monté pour le projet Wazuh : attaques simulées depuis Kali, détection côté agents et IDS, corrélation dans le SIEM.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="projets">
+  <div class="wrap">
+    <h2>Projets</h2>
+    <p class="mute">Des mises en situation en entreprise fictive, chacune livrée avec sa documentation et évaluée par un formateur. Cliquez sur une capture pour l'agrandir.</p>
+
+    <article class="proj">
+      <div class="meta">
+        <div class="ok">Validé · juillet 2026</div>
+        <div>Travail individuel</div>
+        <ul><li>C1 · C2 · C7 · C8 · C9 · C10</li><li>Toutes au niveau 3</li></ul>
+        <a class="repo" href="https://github.com/msk-75-tech/wazuh-soc">Code et documentation sur GitHub</a>
+      </div>
+      <div>
+        <h3>Supervision de sécurité avec Wazuh</h3>
+        <p class="lead">Pour l'entreprise fictive Let'sInnov, touchée par des connexions suspectes et des tentatives de brute force : mise en place d'un SIEM open source qui centralise les journaux et détecte les comportements malveillants.</p>
+        <ul class="did">
+          <li>Installation du manager Wazuh et remplacement du mot de passe d'administration par défaut.</li>
+          <li>Déploiement d'agents sur un poste Windows 10 Pro (avec Sysmon) et sur un serveur web Linux.</li>
+          <li>Intégration de l'API VirusTotal : détection d'un fichier de test EICAR téléchargé via PowerShell.</li>
+          <li>Détection d'une technique de masquerading (usurpation de PowerShell).</li>
+          <li>Intégration de l'IDS Suricata sur le serveur web, puis détection d'un brute force Hydra, d'une injection SQL et d'une attaque Shellshock lancés depuis Kali.</li>
+          <li>Détection des vulnérabilités (CVE) présentes sur les postes supervisés.</li>
+        </ul>
+        <ul class="chips"><li>Wazuh</li><li>Suricata</li><li>Sysmon</li><li>VirusTotal API</li><li>Kali Linux</li><li>Hydra</li></ul>
+        <div class="shots"><figure><button type="button" class="zoom" data-src="img/wazuh-vulnerabilites.jpg" data-cap="Tableau de détection des vulnérabilités sur le poste Windows"><img src="img/wazuh-vulnerabilites.jpg" alt="Tableau de détection des vulnérabilités sur le poste Windows" loading="lazy"></button><figcaption>Tableau de détection des vulnérabilités sur le poste Windows</figcaption></figure><figure><button type="button" class="zoom" data-src="img/wazuh-virustotal.jpg" data-cap="Fichier EICAR signalé par l'intégration VirusTotal"><img src="img/wazuh-virustotal.jpg" alt="Fichier EICAR signalé par l'intégration VirusTotal" loading="lazy"></button><figcaption>Fichier EICAR signalé par l'intégration VirusTotal</figcaption></figure><figure><button type="button" class="zoom" data-src="img/wazuh-hydra.jpg" data-cap="Brute force SSH lancé avec Hydra depuis Kali"><img src="img/wazuh-hydra.jpg" alt="Brute force SSH lancé avec Hydra depuis Kali" loading="lazy"></button><figcaption>Brute force SSH lancé avec Hydra depuis Kali</figcaption></figure><figure><button type="button" class="zoom" data-src="img/wazuh-shellshock.jpg" data-cap="Alertes Shellshock et vulnérabilité remontées par l'agent du serveur web"><img src="img/wazuh-shellshock.jpg" alt="Alertes Shellshock et vulnérabilité remontées par l'agent du serveur web" loading="lazy"></button><figcaption>Alertes Shellshock et vulnérabilité remontées par l'agent du serveur web</figcaption></figure></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="meta">
+        <div class="ok">Validé · juillet 2026</div>
+        <div>Travaux en binôme, évaluation individuelle</div>
+        <ul><li>C5 · C8 · C9 · C10 au niveau 3</li><li>C7 au niveau 2</li></ul>
+        <a class="repo" href="https://github.com/msk-75-tech/crypto-openssl">Code et documentation sur GitHub</a>
+      </div>
+      <div>
+        <h3>Cryptographie appliquée : sécuriser une petite entreprise</h3>
+        <p class="lead">Garantir la confidentialité, l'intégrité et l'authenticité des échanges, en reliant chaque mécanisme à son usage réel (HTTPS, VPN, SSH, PKI).</p>
+        <ul class="did">
+          <li>Chiffrements classiques, hachage et encodage dans CyberChef, avec la différence entre les trois.</li>
+          <li>AES-256-CBC avec OpenSSL : rôle du sel et de la dérivation de clé, échange de messages chiffrés avec mon binôme.</li>
+          <li>Paire de clés RSA 2048 bits et échange de clés publiques pour déchiffrer le message de l'autre.</li>
+          <li>Authentification SSH par clé, avec <code>PasswordAuthentication no</code> et ssh-agent.</li>
+          <li>Audit de mots de passe avec John the Ripper : hachages, NTLM, <code>/etc/shadow</code>, archives ZIP et RAR, clé privée protégée.</li>
+        </ul>
+        <ul class="chips"><li>OpenSSL</li><li>CyberChef</li><li>AES</li><li>RSA</li><li>SHA-2 / SHA-3</li><li>SSH</li><li>John the Ripper</li></ul>
+        <div class="shots"><figure><button type="button" class="zoom" data-src="img/crypto-rsa.jpg" data-cap="Déchiffrement RSA du message reçu de mon binôme"><img src="img/crypto-rsa.jpg" alt="Déchiffrement RSA du message reçu de mon binôme" loading="lazy"></button><figcaption>Déchiffrement RSA du message reçu de mon binôme</figcaption></figure><figure><button type="button" class="zoom" data-src="img/crypto-ssh.jpg" data-cap="sshd_config durci : authentification par clé uniquement"><img src="img/crypto-ssh.jpg" alt="sshd_config durci : authentification par clé uniquement" loading="lazy"></button><figcaption>sshd_config durci : authentification par clé uniquement</figcaption></figure><figure><button type="button" class="zoom" data-src="img/crypto-john-ntlm.jpg" data-cap="Hash NTLM cassé par dictionnaire avec John the Ripper"><img src="img/crypto-john-ntlm.jpg" alt="Hash NTLM cassé par dictionnaire avec John the Ripper" loading="lazy"></button><figcaption>Hash NTLM cassé par dictionnaire avec John the Ripper</figcaption></figure></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="meta">
+        <div class="ok">Validé · avril 2026</div>
+        <div>Travail individuel</div>
+        <ul><li>C8 au niveau 2</li><li>C9 au niveau 1</li></ul>
+        <a class="repo" href="https://github.com/msk-75-tech/ansible-hardening">Code et documentation sur GitHub</a>
+      </div>
+      <div>
+        <h3>Durcissement et déploiement automatisés avec Ansible</h3>
+        <p class="lead">Appliquer une politique de sécurité de façon reproductible, depuis un nœud de contrôle unique, sur des conteneurs LXC Ubuntu 24.04.</p>
+        <ul class="did">
+          <li>Mise en place du nœud de contrôle Ansible et de l'inventaire.</li>
+          <li>Playbook de mise à jour complète de l'OS pour appliquer les correctifs de sécurité.</li>
+          <li>Playbook de création de comptes de service avec déploiement de clés SSH, sans mot de passe.</li>
+          <li>Playbook d'installation du pare-feu UFW et de Nginx, puis publication d'une page web, puis tests post-déploiement (SSH sans mot de passe, statut du service).</li>
+        </ul>
+        <ul class="chips"><li>Ansible</li><li>YAML</li><li>Ubuntu 24.04</li><li>LXC</li><li>Nginx</li><li>SSH</li></ul>
+        <div class="shots"><figure><button type="button" class="zoom" data-src="img/ansible-update.jpg" data-cap="Playbook 1 : mise à jour complète de l'OS"><img src="img/ansible-update.jpg" alt="Playbook 1 : mise à jour complète de l'OS" loading="lazy"></button><figcaption>Playbook 1 : mise à jour complète de l'OS</figcaption></figure><figure><button type="button" class="zoom" data-src="img/ansible-user.jpg" data-cap="Playbook 2 : compte de service devops et clé SSH"><img src="img/ansible-user.jpg" alt="Playbook 2 : compte de service devops et clé SSH" loading="lazy"></button><figcaption>Playbook 2 : compte de service devops et clé SSH</figcaption></figure><figure><button type="button" class="zoom" data-src="img/ansible-nginx.jpg" data-cap="Playbook 3 : pare-feu UFW, Nginx et publication du site"><img src="img/ansible-nginx.jpg" alt="Playbook 3 : pare-feu UFW, Nginx et publication du site" loading="lazy"></button><figcaption>Playbook 3 : pare-feu UFW, Nginx et publication du site</figcaption></figure></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="meta">
+        <div class="ok">Validé · novembre 2025</div>
+        <div>Travail individuel</div>
+        <ul><li>C8 au niveau 2</li></ul>
+        <a class="repo" href="https://github.com/msk-75-tech/wireshark-analyse">Code et documentation sur GitHub</a>
+      </div>
+      <div>
+        <h3>Analyse de trafic réseau avec Wireshark</h3>
+        <p class="lead">Capturer et décortiquer les protocoles d'un SI pour repérer ce qui circule en clair et savoir comment le protéger. Labo : VM Windows 11 sur Proxmox, derrière un pare-feu pfSense.</p>
+        <ul class="did">
+          <li>Captures commentées : DHCP (DORA), DNS, HTTP, poignée de main TLS, SSH, SMB, RDP et Kerberos (AS-REQ / AS-REP).</li>
+          <li>Interception d'un mot de passe HTTP en clair sur une application volontairement vulnérable, et correction par HTTPS.</li>
+          <li>Étude des attaques et des parades : DHCP starvation et rogue DHCP (DHCP snooping), DNS spoofing (DNSSEC, DoT, DoH), HTTP smuggling (CVE-2022-26377).</li>
+          <li>Attaques sur l'authentification Windows : pass-the-hash, relais NTLM, empoisonnement LLMNR/NBT-NS, et la signature SMB pour s'en protéger.</li>
+        </ul>
+        <ul class="chips"><li>Wireshark</li><li>Proxmox</li><li>pfSense</li><li>Kerberos</li><li>TLS / PKI</li><li>SMB</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band alt" id="competences">
+  <div class="wrap">
+    <h2>Compétences validées</h2>
+    <p class="mute">Le niveau le plus élevé obtenu pour chaque compétence du référentiel, sur une échelle de 1 à 3.</p>
+    <table class="stack">
+      <thead><tr><th>Code</th><th>Compétence</th><th>Niveau</th><th>Projets</th></tr></thead>
+      <tbody id="comp"></tbody>
+    </table>
+    <div class="tools">
+      <div><h3>Détection et réponse</h3><ul class="chips"><li>Wazuh</li><li>Suricata</li><li>Sysmon</li><li>VirusTotal</li><li>Wireshark</li></ul></div>
+      <div><h3>Offensif, en labo</h3><ul class="chips"><li>Kali Linux</li><li>Hydra</li><li>John the Ripper</li><li>CyberChef</li></ul></div>
+      <div><h3>Infrastructure</h3><ul class="chips"><li>Proxmox</li><li>pfSense</li><li>LXC</li><li>Linux</li><li>Windows</li><li>macOS</li><li>Nginx</li></ul></div>
+      <div><h3>Automatisation et crypto</h3><ul class="chips"><li>Ansible</li><li>Bash</li><li>PowerShell</li><li>OpenSSL</li><li>SSH</li><li>Git</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="alternance">
+  <div class="wrap">
+    <h2>Alternance</h2>
+    <div class="two">
+      <article>
+        <h3>Équipe SI : déploiement Xcode sur un parc de Mac</h3>
+        <p>J'installe Xcode et les simulateurs iOS sur les Mac de formation des apprenants, à partir d'un kit sur clé USB et d'un script d'installation, en partant d'une procédure de mon tuteur.</p>
+        <p>Le parc est mixte : une partie des Mac reste sous macOS 26 avec un kit dédié, l'autre est passée à macOS 27. Il faut donc gérer deux versions en parallèle.</p>
+      </article>
+      <article>
+        <h3>Support aux apprenants</h3>
+        <p>J'assure le support sur les problèmes Xcode, sur place comme à distance : diagnostic, reproduction du problème, correction et retour à l'utilisateur.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="engagement">
+  <div class="wrap">
+    <h2>Engagement</h2>
+    <div class="two">
+      <article>
+        <h3>Union du cœur, association de maraudes</h3>
+        <p>Je suis membre fondateur de cette association loi 1901, à direction collégiale, qui distribue de la nourriture aux sans-abri à Massy.</p>
+        <p>Je suis le seul informaticien du groupe : j'ai créé et je gère seul le site web, hébergé gratuitement sur GitHub Pages, avec un module de dons via PayPal.</p>
+      </article>
+      <article>
+        <h3>Réparation d'ordinateurs</h3>
+        <p>Mon entourage m'envoie des PC en panne. Je fais le diagnostic à partir de photos, puis je les répare.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="parcours">
+  <div class="wrap">
+    <h2>Parcours</h2>
+    <ul class="tl">
+      <li><div class="when">Depuis oct. 2026</div><div><strong>Mastère IT expert en sécurité digitale</strong> · Aston, en alternance</div></li>
+      <li><div class="when">Oct. 2025 – oct. 2026</div><div><strong>Administrateur d'infrastructures sécurisées (AIS)</strong> · en alternance. Projets Wazuh, cryptographie, Ansible et Wireshark validés</div></li>
+      <li><div class="when">Déc. 2024 – sept. 2025</div><div><strong>Technicien supérieur systèmes et réseaux (TSSR)</strong></div></li>
+      <li><div class="when">Juillet 2024</div><div><strong>Bac général</strong> · spécialités mathématiques et NSI</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="mute">Une question sur un projet, une offre d'alternance ou de poste : écrivez-moi.</p>
+    <div class="links">
+      <a href="mailto:mousko755@protonmail.com"><span>E-mail</span><strong>mousko755@protonmail.com</strong></a>
+      <a href="https://www.linkedin.com/in/moussa-sakho-it"><span>LinkedIn</span><strong>moussa-sakho-it</strong></a>
+      <a href="https://github.com/msk-75-tech"><span>GitHub</span><strong>msk-75-tech</strong></a>
+    </div>
+    <button class="copy" id="copy" type="button">Copier l'adresse e-mail</button>
+  </div>
+</section>
+</main>
+
+<dialog class="lb" id="lb"><button class="x" type="button" id="lbx">Fermer</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<footer><div class="wrap">© 2026 Moussa Sakho · Site statique, sans traceur ni cookie.</div></footer>
+
+<script>
+{
+  const comp = [
+    ["C1","Appliquer les bonnes pratiques dans l'administration des infrastructures",3,"Wazuh"],
+    ["C2","Administrer et sécuriser les infrastructures réseaux",3,"Wazuh"],
+    ["C5","Concevoir une solution technique répondant à des besoins d'évolution de l'infrastructure",3,"Cryptographie"],
+    ["C7","Mettre en œuvre et optimiser la supervision des infrastructures",3,"Wazuh, Cryptographie"],
+    ["C8","Participer à la mesure et à l'analyse du niveau de sécurité de l'infrastructure",3,"Les 4 projets"],
+    ["C9","Participer à l'élaboration et à la mise en œuvre de la politique de sécurité",3,"Wazuh, Cryptographie, Ansible"],
+    ["C10","Participer à la détection et au traitement des incidents de sécurité",3,"Wazuh, Cryptographie"]
+  ];
+  const bars = n => '<span class="lvl" aria-hidden="true">' + [1,2,3].map(i => '<i class="' + (i <= n ? 'on' : '') + '"></i>').join('') + '</span>';
+  document.getElementById('comp').innerHTML = comp.map(([c,t,n,p]) =>
+    '<tr><td class="c">' + c + '</td><td>' + t + '</td><td>' + bars(n) + '<span class="lvln">Niv. ' + n + '</span></td><td>' + p + '</td></tr>'
+  ).join('');
+
+
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+  document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.src;lbi.alt=b.dataset.cap;lbc.textContent=b.dataset.cap;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+  document.getElementById('lbx').addEventListener('click',()=>lb.close());
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('mousko755@protonmail.com'); btn.textContent = 'Adresse copiée'; }
+    catch (e) { btn.textContent = 'mousko755@protonmail.com'; }
+    setTimeout(() => { btn.textContent = "Copier l'adresse e-mail"; }, 2500);
+  });
+
+  new MutationObserver(() => {
+    for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+      let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan;
+      c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+    }
+  }).observe(document.getElementById('comp'), {childList:true});
+  for (const c of document.querySelectorAll('.stack td')) {
+    let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan;
+    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+  }
+}
+</script>
+</body>
+</html>
